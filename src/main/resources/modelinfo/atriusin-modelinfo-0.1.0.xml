@@ -7,7 +7,7 @@
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="AdministrativeGender" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="AdverseEvent" identifier="https://atrius.in/fhir/r4/atrius-in/StructureDefinition/atrius-in-adverse-event" label="Atrius India Core AdverseEvent" retrievable="true" primaryCodePath="event" baseType="FHIR.DomainResource">
         <element name="identifier" elementType="FHIR.Identifier"/>
-        <element name="actuality" elementType="FHIR.AdverseEventActuality" target="%value.value"/>
+        <element name="actuality" elementType="AtriusIn.AdverseEventActuality" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -60,11 +60,11 @@
         </element>
         <element name="clinicalStatus" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="verificationStatus" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="type" elementType="FHIR.AllergyIntoleranceType" target="%value.value"/>
+        <element name="type" elementType="AtriusIn.AllergyIntoleranceType" target="%value.value"/>
         <element name="category" target="%value.value">
-            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.AllergyIntoleranceCategory"/>
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="AtriusIn.AllergyIntoleranceCategory"/>
         </element>
-        <element name="criticality" elementType="FHIR.AllergyIntoleranceCriticality" target="%value.value"/>
+        <element name="criticality" elementType="AtriusIn.AllergyIntoleranceCriticality" target="%value.value"/>
         <element name="code" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="patient" elementType="FHIR.Reference"/>
         <element name="encounter" elementType="FHIR.Reference"/>
@@ -99,7 +99,7 @@
         </element>
         <element name="description" elementType="System.String" target="%value.value"/>
         <element name="onset" elementType="System.DateTime" target="%value.value"/>
-        <element name="severity" elementType="FHIR.AllergyIntoleranceSeverity" target="%value.value"/>
+        <element name="severity" elementType="AtriusIn.AllergyIntoleranceSeverity" target="%value.value"/>
         <element name="exposureRoute" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="note">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Annotation"/>
@@ -144,8 +144,8 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.CarePlanStatus" target="%value.value"/>
-        <element name="intent" elementType="FHIR.CarePlanIntent" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.CarePlanStatus" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.CarePlanIntent" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -196,7 +196,7 @@
         <element name="detail" elementType="AtriusIn.CarePlan.Activity.Detail"/>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="CarePlan.Activity.Detail" retrievable="false" baseType="FHIR.BackboneElement">
-        <element name="kind" elementType="FHIR.CarePlanActivityKind" target="%value.value"/>
+        <element name="kind" elementType="AtriusIn.CarePlanActivityKind" target="%value.value"/>
         <element name="instantiatesCanonical" target="%value.value">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.String"/>
         </element>
@@ -213,7 +213,7 @@
         <element name="goal">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.CarePlanActivityStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.CarePlanActivityStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="doNotPerform" elementType="FHIR.boolean"/>
         <element name="scheduled" target="FHIRHelpers.ToValue(%value)">
@@ -260,8 +260,8 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.CarePlanStatus" target="%value.value"/>
-        <element name="intent" elementType="FHIR.CarePlanIntent" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.CarePlanStatus" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.CarePlanIntent" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -304,7 +304,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.CareTeamStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.CareTeamStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -350,10 +350,10 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.ClaimStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ClaimStatus" target="%value.value"/>
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="subType" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="use" elementType="FHIR.Use" target="%value.value"/>
+        <element name="use" elementType="AtriusIn.Use" target="%value.value"/>
         <element name="patient" elementType="FHIR.Reference"/>
         <element name="billablePeriod" target="FHIRHelpers.ToSystemInterval(%value)">
             <elementTypeSpecifier xsi:type="IntervalTypeSpecifier">
@@ -586,16 +586,16 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.ClaimResponseStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ClaimResponseStatus" target="%value.value"/>
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="subType" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="use" elementType="FHIR.Use" target="%value.value"/>
+        <element name="use" elementType="AtriusIn.Use" target="%value.value"/>
         <element name="patient" elementType="FHIR.Reference"/>
         <element name="created" elementType="System.DateTime" target="%value.value"/>
         <element name="insurer" elementType="FHIR.Reference"/>
         <element name="requestor" elementType="FHIR.Reference"/>
         <element name="request" elementType="FHIR.Reference"/>
-        <element name="outcome" elementType="FHIR.RemittanceOutcome" target="%value.value"/>
+        <element name="outcome" elementType="AtriusIn.RemittanceOutcome" target="%value.value"/>
         <element name="disposition" elementType="System.String" target="%value.value"/>
         <element name="preAuthRef" elementType="System.String" target="%value.value"/>
         <element name="preAuthPeriod" target="FHIRHelpers.ToSystemInterval(%value)">
@@ -783,7 +783,7 @@
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ClaimResponse.ProcessNote" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="number" elementType="System.Integer" target="%value.value"/>
-        <element name="type" elementType="FHIR.NoteType" target="%value.value"/>
+        <element name="type" elementType="AtriusIn.NoteType" target="%value.value"/>
         <element name="text" elementType="System.String" target="%value.value"/>
         <element name="language" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
     </typeInfo>
@@ -812,12 +812,12 @@
         <element name="inResponseTo">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.CommunicationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.CommunicationStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
-        <element name="priority" elementType="FHIR.CommunicationPriority" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.CommunicationPriority" target="%value.value"/>
         <element name="medium" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -874,12 +874,12 @@
         <element name="inResponseTo">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.CommunicationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.CommunicationStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
-        <element name="priority" elementType="FHIR.CommunicationPriority" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.CommunicationPriority" target="%value.value"/>
         <element name="medium" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -920,12 +920,12 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
         <element name="groupIdentifier" elementType="FHIR.Identifier"/>
-        <element name="status" elementType="FHIR.CommunicationRequestStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.CommunicationRequestStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
-        <element name="priority" elementType="FHIR.CommunicationPriority" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.CommunicationPriority" target="%value.value"/>
         <element name="doNotPerform" elementType="FHIR.boolean"/>
         <element name="medium" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
@@ -1160,7 +1160,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.CoverageStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.CoverageStatus" target="%value.value"/>
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="policyHolder" elementType="FHIR.Reference"/>
         <element name="subscriber" elementType="FHIR.Reference"/>
@@ -1223,7 +1223,7 @@
         <element name="udiCarrier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="AtriusIn.Device.UdiCarrier"/>
         </element>
-        <element name="status" elementType="FHIR.FHIRDeviceStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.FHIRDeviceStatus" target="%value.value"/>
         <element name="statusReason" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -1265,7 +1265,7 @@
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Device.DeviceName" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="name" elementType="System.String" target="%value.value"/>
-        <element name="type" elementType="FHIR.DeviceNameType" target="%value.value"/>
+        <element name="type" elementType="AtriusIn.DeviceNameType" target="%value.value"/>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Device.Property" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
@@ -1286,7 +1286,7 @@
         <element name="jurisdiction" elementType="System.String" target="%value.value"/>
         <element name="carrierAIDC" elementType="System.String" target="%value.value"/>
         <element name="carrierHRF" elementType="System.String" target="%value.value"/>
-        <element name="entryType" elementType="FHIR.UDIEntryType" target="%value.value"/>
+        <element name="entryType" elementType="AtriusIn.UDIEntryType" target="%value.value"/>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Device.Version" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
@@ -1311,9 +1311,9 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
         <element name="groupIdentifier" elementType="FHIR.Identifier"/>
-        <element name="status" elementType="FHIR.DeviceRequestStatus" target="%value.value"/>
-        <element name="intent" elementType="FHIR.RequestIntent" target="%value.value"/>
-        <element name="priority" elementType="FHIR.RequestPriority" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.DeviceRequestStatus" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.RequestIntent" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.RequestPriority" target="%value.value"/>
         <element name="code" target="FHIRHelpers.ToValue(%value)">
             <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
                 <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Reference"/>
@@ -1374,9 +1374,9 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
         <element name="groupIdentifier" elementType="FHIR.Identifier"/>
-        <element name="status" elementType="FHIR.DeviceRequestStatus" target="%value.value"/>
-        <element name="intent" elementType="FHIR.RequestIntent" target="%value.value"/>
-        <element name="priority" elementType="FHIR.RequestPriority" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.DeviceRequestStatus" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.RequestIntent" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.RequestPriority" target="%value.value"/>
         <element name="code" target="FHIRHelpers.ToValue(%value)">
             <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
                 <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Reference"/>
@@ -1451,9 +1451,9 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
         <element name="groupIdentifier" elementType="FHIR.Identifier"/>
-        <element name="status" elementType="FHIR.DeviceRequestStatus" target="%value.value"/>
-        <element name="intent" elementType="FHIR.RequestIntent" target="%value.value"/>
-        <element name="priority" elementType="FHIR.RequestPriority" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.DeviceRequestStatus" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.RequestIntent" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.RequestPriority" target="%value.value"/>
         <element name="code" target="FHIRHelpers.ToValue(%value)">
             <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
                 <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Reference"/>
@@ -1504,7 +1504,7 @@
         <element name="basedOn">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.DeviceUseStatementStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.DeviceUseStatementStatus" target="%value.value"/>
         <element name="subject" elementType="FHIR.Reference"/>
         <element name="derivedFrom">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
@@ -1544,7 +1544,7 @@
         <element name="basedOn">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.DiagnosticReportStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.DiagnosticReportStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -1593,7 +1593,7 @@
         <element name="basedOn">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.DiagnosticReportStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.DiagnosticReportStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -1640,7 +1640,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.EncounterStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.EncounterStatus" target="%value.value"/>
         <element name="statusHistory">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="AtriusIn.Encounter.StatusHistory"/>
         </element>
@@ -1723,7 +1723,7 @@
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Encounter.Location" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="location" elementType="FHIR.Reference"/>
-        <element name="status" elementType="FHIR.EncounterLocationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.EncounterLocationStatus" target="%value.value"/>
         <element name="physicalType" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="period" target="FHIRHelpers.ToSystemInterval(%value)">
             <elementTypeSpecifier xsi:type="IntervalTypeSpecifier">
@@ -1743,7 +1743,7 @@
         <element name="individual" elementType="FHIR.Reference"/>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Encounter.StatusHistory" retrievable="false" baseType="FHIR.BackboneElement">
-        <element name="status" elementType="FHIR.EncounterStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.EncounterStatus" target="%value.value"/>
         <element name="period" target="FHIRHelpers.ToSystemInterval(%value)">
             <elementTypeSpecifier xsi:type="IntervalTypeSpecifier">
                 <pointTypeSpecifier xsi:type="NamedTypeSpecifier" namespace="System" name="DateTime"/>
@@ -1767,7 +1767,7 @@
         <element name="instantiatesUri" target="%value.value">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.String"/>
         </element>
-        <element name="status" elementType="FHIR.FamilyHistoryStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.FamilyHistoryStatus" target="%value.value"/>
         <element name="dataAbsentReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="patient" elementType="FHIR.Reference"/>
         <element name="date" elementType="System.DateTime" target="%value.value"/>
@@ -1841,7 +1841,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.FlagStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.FlagStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -1860,7 +1860,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="lifecycleStatus" elementType="FHIR.GoalLifecycleStatus" target="%value.value"/>
+        <element name="lifecycleStatus" elementType="AtriusIn.GoalLifecycleStatus" target="%value.value"/>
         <element name="achievementStatus" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
@@ -1921,7 +1921,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.ImagingStudyStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ImagingStudyStatus" target="%value.value"/>
         <element name="modality" target="FHIRHelpers.ToCode(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Code"/>
         </element>
@@ -1996,7 +1996,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.ImmunizationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ImmunizationStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="vaccineCode" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="patient" elementType="FHIR.Reference"/>
@@ -2085,7 +2085,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.ImmunizationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ImmunizationStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="vaccineCode" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="patient" elementType="FHIR.Reference"/>
@@ -2140,7 +2140,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.ImmunizationEvaluationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ImmunizationEvaluationStatus" target="%value.value"/>
         <element name="patient" elementType="FHIR.Reference"/>
         <element name="date" elementType="System.DateTime" target="%value.value"/>
         <element name="authority" elementType="FHIR.Reference"/>
@@ -2170,7 +2170,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.ImmunizationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ImmunizationStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="vaccineCode" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="patient" elementType="FHIR.Reference"/>
@@ -2278,14 +2278,14 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.LocationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.LocationStatus" target="%value.value"/>
         <element name="operationalStatus" elementType="System.Code" target="FHIRHelpers.ToCode(%value)"/>
         <element name="name" elementType="System.String" target="%value.value"/>
         <element name="alias" target="%value.value">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.String"/>
         </element>
         <element name="description" elementType="System.String" target="%value.value"/>
-        <element name="mode" elementType="FHIR.LocationMode" target="%value.value"/>
+        <element name="mode" elementType="AtriusIn.LocationMode" target="%value.value"/>
         <element name="type" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -2307,7 +2307,7 @@
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Location.HoursOfOperation" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="daysOfWeek" target="%value.value">
-            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.DaysOfWeek"/>
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="AtriusIn.DaysOfWeek"/>
         </element>
         <element name="allDay" elementType="FHIR.boolean"/>
         <element name="openingTime" elementType="System.Time" target="%value.value"/>
@@ -2323,7 +2323,7 @@
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Medication" identifier="https://atrius.in/fhir/r4/atrius-in/StructureDefinition/atrius-in-medication" label="Atrius India Core Medication" retrievable="true" primaryCodePath="code" baseType="FHIR.DomainResource">
         <element name="identifier" elementType="FHIR.Identifier"/>
         <element name="code" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="status" elementType="FHIR.MedicationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.MedicationStatus" target="%value.value"/>
         <element name="manufacturer" elementType="FHIR.Reference"/>
         <element name="form" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="amount" elementType="System.Ratio" target="FHIRHelpers.ToRatio(%value)"/>
@@ -2428,8 +2428,10 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.MedicationAdministrationStatus" target="%value.value"/>
-        <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
+        <element name="status" elementType="AtriusIn.MedicationAdministrationStatus" target="%value.value"/>
+        <element name="statusReason" target="FHIRHelpers.ToConcept(%value)">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
+        </element>
         <element name="category" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="medication" target="FHIRHelpers.ToValue(%value)">
             <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
@@ -2547,7 +2549,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.MedicationDispenseStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.MedicationDispenseStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="category" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="medication" target="FHIRHelpers.ToValue(%value)">
@@ -2593,13 +2595,13 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.MedicationRequestStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.MedicationRequestStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="intent" elementType="FHIR.MedicationRequestIntent" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.MedicationRequestIntent" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
-        <element name="priority" elementType="FHIR.MedicationRequestPriority" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.MedicationRequestPriority" target="%value.value"/>
         <element name="doNotPerform" elementType="FHIR.boolean"/>
         <element name="reported" target="FHIRHelpers.ToValue(%value)">
             <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
@@ -2658,13 +2660,13 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.MedicationRequestStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.MedicationRequestStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="intent" elementType="FHIR.MedicationRequestIntent" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.MedicationRequestIntent" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
-        <element name="priority" elementType="FHIR.MedicationRequestPriority" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.MedicationRequestPriority" target="%value.value"/>
         <element name="doNotPerform" elementType="FHIR.boolean"/>
         <element name="reported" target="FHIRHelpers.ToValue(%value)">
             <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
@@ -2757,13 +2759,13 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.MedicationRequestStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.MedicationRequestStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="intent" elementType="FHIR.MedicationRequestIntent" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.MedicationRequestIntent" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
-        <element name="priority" elementType="FHIR.MedicationRequestPriority" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.MedicationRequestPriority" target="%value.value"/>
         <element name="doNotPerform" elementType="FHIR.boolean"/>
         <element name="reported" target="FHIRHelpers.ToValue(%value)">
             <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
@@ -2833,7 +2835,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.MedicationStatementStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.MedicationStatementStatus" target="%value.value"/>
         <element name="statusReason" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -2892,8 +2894,8 @@
         <element name="instantiates" target="%value.value">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.String"/>
         </element>
-        <element name="status" elementType="FHIR.NutritionOrderStatus" target="%value.value"/>
-        <element name="intent" elementType="FHIR.NutritiionOrderIntent" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.NutritionOrderStatus" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.NutritiionOrderIntent" target="%value.value"/>
         <element name="patient" elementType="FHIR.Reference"/>
         <element name="encounter" elementType="FHIR.Reference"/>
         <element name="dateTime" elementType="System.DateTime" target="%value.value"/>
@@ -2985,7 +2987,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3104,7 +3106,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3180,7 +3182,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3256,7 +3258,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3332,7 +3334,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3408,7 +3410,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3484,7 +3486,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3560,7 +3562,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3636,7 +3638,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3713,7 +3715,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3789,7 +3791,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ObservationStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ObservationStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -3901,7 +3903,7 @@
         <element name="telecom">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.ContactPoint"/>
         </element>
-        <element name="gender" elementType="FHIR.AdministrativeGender" target="%value.value"/>
+        <element name="gender" elementType="AtriusIn.AdministrativeGender" target="%value.value"/>
         <element name="birthDate" elementType="System.Date" target="%value.value"/>
         <element name="deceased" target="FHIRHelpers.ToValue(%value)">
             <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
@@ -3949,7 +3951,7 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.ContactPoint"/>
         </element>
         <element name="address" elementType="FHIR.Address"/>
-        <element name="gender" elementType="FHIR.AdministrativeGender" target="%value.value"/>
+        <element name="gender" elementType="AtriusIn.AdministrativeGender" target="%value.value"/>
         <element name="organization" elementType="FHIR.Reference"/>
         <element name="period" target="FHIRHelpers.ToSystemInterval(%value)">
             <elementTypeSpecifier xsi:type="IntervalTypeSpecifier">
@@ -3959,7 +3961,7 @@
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Patient.Link" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="other" elementType="FHIR.Reference"/>
-        <element name="type" elementType="FHIR.LinkType" target="%value.value"/>
+        <element name="type" elementType="AtriusIn.LinkType" target="%value.value"/>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Practitioner" identifier="https://atrius.in/fhir/r4/atrius-in/StructureDefinition/atrius-in-practitioner" label="Atrius India Core Practitioner" retrievable="true" baseType="FHIR.DomainResource">
         <element name="identifier">
@@ -3975,7 +3977,7 @@
         <element name="address">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Address"/>
         </element>
-        <element name="gender" elementType="FHIR.AdministrativeGender" target="%value.value"/>
+        <element name="gender" elementType="AtriusIn.AdministrativeGender" target="%value.value"/>
         <element name="birthDate" elementType="System.Date" target="%value.value"/>
         <element name="photo">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Attachment"/>
@@ -4039,7 +4041,7 @@
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="PractitionerRole.AvailableTime" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="daysOfWeek" target="%value.value">
-            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.DaysOfWeek"/>
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="AtriusIn.DaysOfWeek"/>
         </element>
         <element name="allDay" elementType="FHIR.boolean"/>
         <element name="availableStartTime" elementType="System.Time" target="%value.value"/>
@@ -4069,7 +4071,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ProcedureStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ProcedureStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="category" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="code" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
@@ -4154,7 +4156,7 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.ProcedureStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ProcedureStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="category" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="code" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
@@ -4224,7 +4226,7 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
         <element name="questionnaire" elementType="System.String" target="%value.value"/>
-        <element name="status" elementType="FHIR.QuestionnaireResponseStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.QuestionnaireResponseStatus" target="%value.value"/>
         <element name="subject" elementType="FHIR.Reference"/>
         <element name="encounter" elementType="FHIR.Reference"/>
         <element name="authored" elementType="System.DateTime" target="%value.value"/>
@@ -4282,7 +4284,7 @@
         <element name="telecom">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.ContactPoint"/>
         </element>
-        <element name="gender" elementType="FHIR.AdministrativeGender" target="%value.value"/>
+        <element name="gender" elementType="AtriusIn.AdministrativeGender" target="%value.value"/>
         <element name="birthDate" elementType="System.Date" target="%value.value"/>
         <element name="address">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Address"/>
@@ -4323,12 +4325,12 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
         <element name="requisition" elementType="FHIR.Identifier"/>
-        <element name="status" elementType="FHIR.ServiceRequestStatus" target="%value.value"/>
-        <element name="intent" elementType="FHIR.ServiceRequestIntent" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ServiceRequestStatus" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.ServiceRequestIntent" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
-        <element name="priority" elementType="FHIR.ServiceRequestPriority" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.ServiceRequestPriority" target="%value.value"/>
         <element name="doNotPerform" elementType="FHIR.boolean"/>
         <element name="code" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="orderDetail" target="FHIRHelpers.ToConcept(%value)">
@@ -4415,12 +4417,12 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
         <element name="requisition" elementType="FHIR.Identifier"/>
-        <element name="status" elementType="FHIR.ServiceRequestStatus" target="%value.value"/>
-        <element name="intent" elementType="FHIR.ServiceRequestIntent" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.ServiceRequestStatus" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.ServiceRequestIntent" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
-        <element name="priority" elementType="FHIR.ServiceRequestPriority" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.ServiceRequestPriority" target="%value.value"/>
         <element name="doNotPerform" elementType="FHIR.boolean"/>
         <element name="code" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="orderDetail" target="FHIRHelpers.ToConcept(%value)">
@@ -4499,7 +4501,7 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
         <element name="accessionIdentifier" elementType="FHIR.Identifier"/>
-        <element name="status" elementType="FHIR.SpecimenStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.SpecimenStatus" target="%value.value"/>
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="subject" elementType="FHIR.Reference"/>
         <element name="receivedTime" elementType="System.DateTime" target="%value.value"/>
@@ -4579,7 +4581,7 @@
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
-        <element name="status" elementType="FHIR.FHIRSubstanceStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.FHIRSubstanceStatus" target="%value.value"/>
         <element name="category" target="FHIRHelpers.ToConcept(%value)">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
         </element>
@@ -4619,11 +4621,11 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.TaskStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.TaskStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="businessStatus" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="intent" elementType="FHIR.TaskIntent" target="%value.value"/>
-        <element name="priority" elementType="FHIR.TaskPriority" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.TaskIntent" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.TaskPriority" target="%value.value"/>
         <element name="code" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="description" elementType="System.String" target="%value.value"/>
         <element name="focus" elementType="FHIR.Reference"/>
@@ -4775,11 +4777,11 @@
         <element name="partOf">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
-        <element name="status" elementType="FHIR.TaskStatus" target="%value.value"/>
+        <element name="status" elementType="AtriusIn.TaskStatus" target="%value.value"/>
         <element name="statusReason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="businessStatus" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="intent" elementType="FHIR.TaskIntent" target="%value.value"/>
-        <element name="priority" elementType="FHIR.TaskPriority" target="%value.value"/>
+        <element name="intent" elementType="AtriusIn.TaskIntent" target="%value.value"/>
+        <element name="priority" elementType="AtriusIn.TaskPriority" target="%value.value"/>
         <element name="code" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="description" elementType="System.String" target="%value.value"/>
         <element name="focus" elementType="FHIR.Reference"/>
