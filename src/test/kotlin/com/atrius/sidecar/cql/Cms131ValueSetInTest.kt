@@ -21,7 +21,7 @@ import java.nio.charset.StandardCharsets
  *
  * HTS returns `code` first and `result` later. CQF casts parameter 0 to boolean, throws,
  * and measure evaluation reports not-in. `LA34398-0` is in
- * `atrius-vs-autonomous-eye-exam-result`.
+ * `atrius-in-autonomous-eye-exam-result`.
  */
 class Cms131ValueSetInTest {
 
@@ -106,7 +106,7 @@ class Cms131ValueSetInTest {
               "entry": [{
                 "resource": {
                   "resourceType": "ValueSet",
-                  "id": "atrius-vs-autonomous-eye-exam-result",
+                  "id": "atrius-in-autonomous-eye-exam-result",
                   "url": "$AUTONOMOUS_EYE_EXAM_VS",
                   "status": "active"
                 }
@@ -136,7 +136,7 @@ class Cms131ValueSetInTest {
         const val LOINC_ANSWERS =
             "https://atrius.in/fhir/r4/atrius-in/CodeSystem/atrius-in-loinc-answers"
         const val AUTONOMOUS_EYE_EXAM_VS =
-            "https://atrius.in/fhir/r4/atrius-in/ValueSet/atrius-vs-autonomous-eye-exam-result"
+            "https://atrius.in/fhir/r4/atrius-in/ValueSet/atrius-in-autonomous-eye-exam-result"
 
         fun queryParams(rawQuery: String): Map<String, String> =
             rawQuery.split('&').mapNotNull { pair ->

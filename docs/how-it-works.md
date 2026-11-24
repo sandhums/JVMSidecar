@@ -33,7 +33,7 @@ Typical CMS165 **evaluate** latency: **~2.7s cold**, **~160ms warm**.
 
 ### CQL `in` / HTS `$validate-code`
 
-CQF `R4FhirTerminologyProvider.in` calls HTS `ValueSet/$validate-code` and casts **`Parameters[0]`** to `BooleanType`. HTS puts `code` first and `result` (`valueBoolean`) later, so the cast throws `ClassCastException`. `/v1/measure/evaluate` then reports **not-in** (`status=complete`, numerator 0). Found 2026-09-21 on CMS131 `numerator-autonomous` (`LA34398-0` from `atrius-in-loinc-answers` in `atrius-vs-autonomous-eye-exam-result`).
+CQF `R4FhirTerminologyProvider.in` calls HTS `ValueSet/$validate-code` and casts **`Parameters[0]`** to `BooleanType`. HTS puts `code` first and `result` (`valueBoolean`) later, so the cast throws `ClassCastException`. `/v1/measure/evaluate` then reports **not-in** (`status=complete`, numerator 0). Found 2026-09-21 on CMS131 `numerator-autonomous` (`LA34398-0` from `atrius-in-loinc-answers` in `atrius-in-autonomous-eye-exam-result`).
 
 `CachedR4FhirTerminologyProvider.in` issues the same operation and reads the parameter named **`result`**. It does not use parameter order. A code with no system still expands. `Cms131ValueSetInTest` checks `LA34398-0` against an HTS-ordered response.
 
