@@ -12,7 +12,7 @@ class LibraryIdentifierNormalizationTest {
     fun detectsAtriusCanonicalUrl() {
         val id =
             VersionedIdentifier().apply {
-                id = "https://atrius.in/fhir/r4/atrius-in/AtriusCommon"
+                id = "https://atrius.in/fhir/AtriusCommon"
                 version = "0.1.0"
             }
         assertTrue(isAtriusCanonicalLibraryIdentifier(id))

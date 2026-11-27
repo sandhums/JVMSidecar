@@ -2,7 +2,7 @@ package com.atrius.sidecar.cql
 
 import org.hl7.elm.r1.VersionedIdentifier
 
-private val CANONICAL_LIBRARY_URL_PREFIX = "https://atrius.in/fhir/r4/atrius-in/"
+private val CANONICAL_LIBRARY_URL_PREFIX = "https://atrius.in/fhir/"
 private val HTTP_LIBRARY_URL = Regex("^https?://")
 
 /** True when [VersionedIdentifier] uses an Atrius canonical URL (not a local KR logical id). */

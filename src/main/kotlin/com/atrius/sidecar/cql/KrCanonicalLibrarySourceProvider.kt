@@ -6,7 +6,7 @@ import org.cqframework.cql.cql2elm.LibrarySourceProvider
 import org.hl7.elm.r1.VersionedIdentifier
 
 /**
- * Resolves Atrius canonical `include` identifiers (`https://atrius.in/fhir/r4/atrius-in/...`)
+ * Resolves Atrius canonical `include` identifiers (`https://atrius.in/fhir/...`)
  * via KR **before** CQ Framework attempts outbound HTTP to the public URL.
  *
  * Register this provider **first** on [org.cqframework.cql.cql2elm.LibraryManager.librarySourceLoader].

@@ -14,7 +14,7 @@ Libraries using `using AtriusIn version '0.1.0'` require the **AtriusIn modelinf
 
 1. Bundles `modelinfo/atriusin-modelinfo-0.1.0.xml` on the classpath.
 2. Optionally loads `Library/AtriusIn-ModelInfo` from **`libraryBaseUrl`** (KR).
-3. Registers `https://atrius.in/fhir/r4/atrius-in` as a data-provider alias to the FHIR retrieve stack.
+3. Registers `https://atrius.in/fhir` as a data-provider alias to the FHIR retrieve stack.
 
 Source: `AtriusInModelSupport.kt`, `ElmLibraryHydration.kt`.
 
@@ -27,7 +27,7 @@ Source: `AtriusInModelSupport.kt`, `ElmLibraryHydration.kt`.
 | **`ValueSetExpansionCache`** / **`CachedR4FhirTerminologyProvider`** | Process (Caffeine, 60s TTL) | Reuses HTS `$expand` results per terminology base. **`in` is not cached.** It calls HTS `ValueSet/$validate-code` and reads the `result` parameter by name. See [CQL `in`](#cql-in--hts-validate-code). |
 | **`SidecarFhirClients`** | Process | Single `FhirContext`; pooled clients per base URL; `GET /metadata` once per base |
 
-Canonical Atrius library URLs (`https://atrius.in/fhir/r4/atrius-in/…`) are normalized to KR logical ids **before** any outbound HTTP to the public site (`LibraryIdentifierNormalization.kt`, `KrCanonicalLibrarySourceProvider.kt`).
+Canonical Atrius library URLs (`https://atrius.in/fhir/…`) are normalized to KR logical ids **before** any outbound HTTP to the public site (`LibraryIdentifierNormalization.kt`, `KrCanonicalLibrarySourceProvider.kt`).
 
 Typical CMS165 **evaluate** latency: **~2.7s cold**, **~160ms warm**.
 

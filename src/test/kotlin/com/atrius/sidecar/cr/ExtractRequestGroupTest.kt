@@ -79,7 +79,7 @@ class ExtractRequestGroupTest {
             CarePlan().apply {
                 id = "hf-admission-protocol"
                 addInstantiatesCanonical(
-                    "https://atrius.in/fhir/r4/atrius-in/PlanDefinition/hf-admission-protocol|0.1.0",
+                    "https://atrius.in/fhir/PlanDefinition/hf-admission-protocol|0.1.0",
                 )
                 addContained(rg)
             }
@@ -94,10 +94,10 @@ class ExtractRequestGroupTest {
         enrichCarePlanMetadata(
             carePlan,
             rg,
-            "https://atrius.in/fhir/r4/atrius-in/PlanDefinition/er-acute-breathlessness-pathway|0.1.0",
+            "https://atrius.in/fhir/PlanDefinition/er-acute-breathlessness-pathway|0.1.0",
         )
         assertEquals(
-            "https://atrius.in/fhir/r4/atrius-in/PlanDefinition/er-acute-breathlessness-pathway|0.1.0",
+            "https://atrius.in/fhir/PlanDefinition/er-acute-breathlessness-pathway|0.1.0",
             carePlan.instantiatesCanonical.firstOrNull()?.value,
         )
         assertEquals("ED Acute Breathlessness Pathway", carePlan.title)
@@ -108,7 +108,7 @@ class ExtractRequestGroupTest {
         assertEquals(
             "Hf Admission Protocol",
             humanizePlanDefinitionCanonical(
-                "https://atrius.in/fhir/r4/atrius-in/PlanDefinition/hf-admission-protocol|0.1.0",
+                "https://atrius.in/fhir/PlanDefinition/hf-admission-protocol|0.1.0",
             ),
         )
     }

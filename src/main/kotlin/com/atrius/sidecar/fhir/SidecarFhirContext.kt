@@ -36,7 +36,7 @@ private val SHARED_EVALUATION_SETTINGS: EvaluationSettings =
     EvaluationSettings.getDefault()
         .addRegisteredNamespace("FHIR", "http://hl7.org/fhir")
         .addRegisteredNamespace("QICore", "http://hl7.org/fhir/us/qicore")
-        .addRegisteredNamespace("AtriusIn", "https://atrius.in/fhir/r4/atrius-in")
+        .addRegisteredNamespace("AtriusIn", "https://atrius.in/fhir")
 
 private val SHARED_CR_SETTINGS: CrSettings =
     CrSettings.getDefault().withEvaluationSettings(SHARED_EVALUATION_SETTINGS)

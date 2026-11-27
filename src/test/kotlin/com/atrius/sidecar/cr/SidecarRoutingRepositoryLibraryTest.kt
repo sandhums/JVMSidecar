@@ -16,7 +16,7 @@ class SidecarRoutingRepositoryLibraryTest {
 
     @Test
     fun normalizeLibraryReadId_mapsCanonicalToLogicalId() {
-        val raw = IdType("Library", "https://atrius.in/fhir/r4/atrius-in/AtriusCommon")
+        val raw = IdType("Library", "https://atrius.in/fhir/AtriusCommon")
         val normalized = SidecarRoutingRepository.normalizeLibraryReadId(raw)
         assertEquals("AtriusCommon", normalized.idPart)
     }
@@ -24,7 +24,7 @@ class SidecarRoutingRepositoryLibraryTest {
     @Test
     fun normalizeLibraryNameSearchParams_rewritesCanonicalName() {
         val params = ArrayListMultimap.create<String, MutableList<IQueryParameterType>>()
-        params.put("name", mutableListOf(StringParam("https://atrius.in/fhir/r4/atrius-in/AtriusCommon")))
+        params.put("name", mutableListOf(StringParam("https://atrius.in/fhir/AtriusCommon")))
         val rewritten = SidecarRoutingRepository.normalizeLibraryNameSearchParams(params)!!
         val nameParam = rewritten.get("name").first().first() as StringParam
         assertEquals("AtriusCommon", nameParam.value)
@@ -59,7 +59,7 @@ class SidecarRoutingRepositoryLibraryTest {
         val byCanonical =
             routing.read(
                 Library::class.java,
-                IdType("Library", "https://atrius.in/fhir/r4/atrius-in/AtriusCommon"),
+                IdType("Library", "https://atrius.in/fhir/AtriusCommon"),
                 noHeaders,
             )
         assertEquals("AtriusCommon", byCanonical.name)

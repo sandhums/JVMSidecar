@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 internal const val ATRIUS_IN_MODEL_NAME = "AtriusIn"
 internal const val ATRIUS_IN_MODEL_VERSION = "0.1.0"
-internal const val ATRIUS_IN_MODEL_URI = "https://atrius.in/fhir/r4/atrius-in"
+internal const val ATRIUS_IN_MODEL_URI = "https://atrius.in/fhir"
 private const val ATRIUS_IN_MODELINFO_LIBRARY_ID = "AtriusIn-ModelInfo"
 private const val MODELINFO_CLASSPATH = "/modelinfo/atriusin-modelinfo-0.1.0.xml"
 

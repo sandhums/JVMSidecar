@@ -134,9 +134,9 @@ class Cms131ValueSetInTest {
 
     private companion object {
         const val LOINC_ANSWERS =
-            "https://atrius.in/fhir/r4/atrius-in/CodeSystem/atrius-in-loinc-answers"
+            "https://atrius.in/fhir/CodeSystem/atrius-in-loinc-answers"
         const val AUTONOMOUS_EYE_EXAM_VS =
-            "https://atrius.in/fhir/r4/atrius-in/ValueSet/atrius-in-autonomous-eye-exam-result"
+            "https://atrius.in/fhir/ValueSet/atrius-in-autonomous-eye-exam-result"
 
         fun queryParams(rawQuery: String): Map<String, String> =
             rawQuery.split('&').mapNotNull { pair ->
