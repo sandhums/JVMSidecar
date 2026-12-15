@@ -3,6 +3,7 @@
     <requiredModelInfo name="System" version="1.0.0"/>
     <requiredModelInfo url="http://hl7.org/fhir" name="FHIR" version="4.0.1"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="AddressType" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="AddressUrbanRural" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-address-urban-rural" label="Atrius India Core Address Urban-Rural" retrievable="false" baseType="System.Code"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="AddressUse" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="AdministrativeGender" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="AdverseEvent" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-adverse-event" label="Atrius India Core AdverseEvent" retrievable="true" primaryCodePath="event" baseType="FHIR.DomainResource">
@@ -125,6 +126,7 @@
         </element>
         <element name="patient" elementType="FHIR.Reference"/>
     </typeInfo>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="CampusCode" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-campus-code" label="Atrius Campus Code" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="CarePlan" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-careplan" label="Atrius India Core CarePlan" retrievable="true" primaryCodePath="category" baseType="FHIR.DomainResource">
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
@@ -305,9 +307,7 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
         <element name="status" elementType="AtriusIn.CareTeamStatus" target="%value.value"/>
-        <element name="category" target="FHIRHelpers.ToConcept(%value)">
-            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
-        </element>
+        <element name="category" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="name" elementType="System.String" target="%value.value"/>
         <element name="subject" elementType="FHIR.Reference"/>
         <element name="encounter" elementType="FHIR.Reference"/>
@@ -344,6 +344,9 @@
                 <pointTypeSpecifier xsi:type="NamedTypeSpecifier" namespace="System" name="DateTime"/>
             </elementTypeSpecifier>
         </element>
+    </typeInfo>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="CareTeamMemberSource" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-careteam-member-source" label="Atrius CareTeam Participant Source" retrievable="false" baseType="FHIR.DomainResource">
+        <element name="url" elementType="System.String"/>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="CareTeamStatus" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Claim" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-claim" label="Atrius India Core Claim" retrievable="true" primaryCodePath="type" baseType="FHIR.DomainResource">
@@ -582,6 +585,10 @@
         </element>
         <element name="reason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
     </typeInfo>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ClaimChargeitemRef" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-claim-chargeitem-ref" label="Atrius Claim ChargeItem Reference" retrievable="false" baseType="FHIR.DomainResource"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ClaimDenial" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-claim-denial" label="Atrius Claim Denial" retrievable="false" baseType="System.Concept"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ClaimLifecycle" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-claim-lifecycle" label="Atrius Claim Lifecycle" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ClaimResidual" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-claim-residual" label="Atrius Claim Residual" retrievable="false" baseType="System.Decimal"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ClaimResponse" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-claimresponse" label="Atrius India Core ClaimResponse" retrievable="true" primaryCodePath="type" baseType="FHIR.DomainResource">
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
@@ -793,6 +800,9 @@
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ClaimResponseStatus" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ClaimStatus" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ClinicHours" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-clinic-hours" label="Atrius Clinic Hours" retrievable="false" baseType="FHIR.DomainResource">
+        <element name="url" elementType="System.String"/>
+    </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Communication" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-communication" label="Atrius India Core Communication" retrievable="true" primaryCodePath="topic" baseType="FHIR.DomainResource">
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
@@ -1155,6 +1165,7 @@
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ContactPointSystem" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ContactPointUse" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ContractRef" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-contract-ref" label="Atrius Contract Reference" retrievable="false" baseType="FHIR.DomainResource"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ContributorType" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Coverage" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-coverage" label="Atrius India Core Coverage" retrievable="true" primaryCodePath="type" baseType="FHIR.DomainResource">
         <element name="identifier">
@@ -1213,6 +1224,7 @@
         </element>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="CoverageStatus" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="CssdSterileUntil" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-cssd-sterile-until" label="Atrius CSSD Sterile Until" retrievable="false" baseType="System.DateTime"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="DayOfWeek" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="DaysOfWeek" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Device" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-device" label="Atrius India Core Device" retrievable="true" primaryCodePath="type" baseType="FHIR.DomainResource">
@@ -1916,6 +1928,13 @@
         </element>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="GoalLifecycleStatus" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="GstLineBreakdown" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-gst-line-breakdown" label="Atrius GST Line Breakdown" retrievable="false" baseType="FHIR.DomainResource">
+        <element name="url" elementType="System.String"/>
+    </typeInfo>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="HospitalCurrency" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-hospital-currency" label="Atrius Hospital Currency" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="HospitalGstState" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-hospital-gst-state" label="Atrius Hospital GST State" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="HospitalGstin" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-hospital-gstin" label="Atrius Hospital GSTIN" retrievable="false" baseType="FHIR.DomainResource"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="HsnSacCode" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-hsn-sac-code" label="Atrius HSN or SAC Code" retrievable="false" baseType="System.Concept"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="IdentifierUse" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ImagingStudy" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-imagingstudy" label="Atrius India Core ImagingStudy" retrievable="true" primaryCodePath="procedureCode" baseType="FHIR.DomainResource">
         <element name="identifier">
@@ -2273,6 +2292,8 @@
         <element name="value" elementType="System.DateTime" target="%value.value"/>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="ImmunizationStatus" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="InvoiceSeriesPrefix" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-invoice-series-prefix" label="Atrius Invoice Series Prefix" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Laterality" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-laterality" label="Atrius Laterality" retrievable="false" baseType="System.Concept"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="LinkType" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Location" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-location" label="Atrius India Core Location" retrievable="true" primaryCodePath="type" baseType="FHIR.DomainResource">
         <element name="identifier">
@@ -2418,6 +2439,61 @@
         <element name="function" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="actor" elementType="FHIR.Reference"/>
     </typeInfo>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationAdministrationBase" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-medicationadministration-base" label="Atrius India Core MedicationAdministration (common)" target="MedicationAdministration" retrievable="false" baseType="FHIR.DomainResource">
+        <element name="identifier">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
+        </element>
+        <element name="instantiates" target="%value.value">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.String"/>
+        </element>
+        <element name="partOf">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+        <element name="status" elementType="AtriusIn.MedicationAdministrationStatus" target="%value.value"/>
+        <element name="statusReason" target="FHIRHelpers.ToConcept(%value)">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
+        </element>
+        <element name="category" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
+        <element name="medication" target="FHIRHelpers.ToValue(%value)">
+            <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
+                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Concept"/>
+                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Reference"/>
+            </elementTypeSpecifier>
+        </element>
+        <element name="subject" elementType="FHIR.Reference"/>
+        <element name="context" elementType="FHIR.Reference"/>
+        <element name="supportingInformation">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+        <element name="effective" target="FHIRHelpers.ToValue(%value)">
+            <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
+                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="DateTime"/>
+                <choice xsi:type="IntervalTypeSpecifier">
+                    <pointTypeSpecifier xsi:type="NamedTypeSpecifier" namespace="System" name="DateTime"/>
+                </choice>
+            </elementTypeSpecifier>
+        </element>
+        <element name="performer">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="AtriusIn.MedicationAdministration.Performer"/>
+        </element>
+        <element name="reasonCode" target="FHIRHelpers.ToConcept(%value)">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
+        </element>
+        <element name="reasonReference">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+        <element name="request" elementType="FHIR.Reference"/>
+        <element name="device">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+        <element name="note">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Annotation"/>
+        </element>
+        <element name="dosage" elementType="AtriusIn.MedicationAdministration.Dosage"/>
+        <element name="eventHistory">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+    </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationAdministrationNotDone" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-medicationadministration-not-done" label="Atrius India Core Medication Administration Not Done" target="MedicationAdministration" retrievable="true" primaryCodePath="medication" baseType="FHIR.DomainResource">
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
@@ -2504,7 +2580,9 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="AtriusIn.MedicationDispense.Performer"/>
         </element>
         <element name="location" elementType="FHIR.Reference"/>
-        <element name="authorizingPrescription" elementType="FHIR.Reference"/>
+        <element name="authorizingPrescription">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="quantity" elementType="System.Quantity" target="FHIRHelpers.ToQuantity(%value)"/>
         <element name="daysSupply" elementType="System.Quantity" target="FHIRHelpers.ToQuantity(%value)"/>
@@ -2542,6 +2620,62 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
     </typeInfo>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationDispenseBase" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-medicationdispense-base" label="Atrius India Core MedicationDispense (common)" target="MedicationDispense" retrievable="false" baseType="FHIR.DomainResource">
+        <element name="identifier">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
+        </element>
+        <element name="partOf">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+        <element name="status" elementType="AtriusIn.MedicationDispenseStatus" target="%value.value"/>
+        <element name="statusReason" target="FHIRHelpers.ToValue(%value)">
+            <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
+                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Concept"/>
+                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Reference"/>
+            </elementTypeSpecifier>
+        </element>
+        <element name="category" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
+        <element name="medication" target="FHIRHelpers.ToValue(%value)">
+            <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
+                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Concept"/>
+                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Reference"/>
+            </elementTypeSpecifier>
+        </element>
+        <element name="subject" elementType="FHIR.Reference"/>
+        <element name="context" elementType="FHIR.Reference"/>
+        <element name="supportingInformation">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+        <element name="performer">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="AtriusIn.MedicationDispense.Performer"/>
+        </element>
+        <element name="location" elementType="FHIR.Reference"/>
+        <element name="authorizingPrescription">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+        <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
+        <element name="quantity" elementType="System.Quantity" target="FHIRHelpers.ToQuantity(%value)"/>
+        <element name="daysSupply" elementType="System.Quantity" target="FHIRHelpers.ToQuantity(%value)"/>
+        <element name="whenPrepared" elementType="System.DateTime" target="%value.value"/>
+        <element name="whenHandedOver" elementType="System.DateTime" target="%value.value"/>
+        <element name="destination" elementType="FHIR.Reference"/>
+        <element name="receiver">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+        <element name="note">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Annotation"/>
+        </element>
+        <element name="dosageInstruction">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Dosage"/>
+        </element>
+        <element name="substitution" elementType="AtriusIn.MedicationDispense.Substitution"/>
+        <element name="detectedIssue">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+        <element name="eventHistory">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
+    </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationDispenseDeclined" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-medicationdispense-declined" label="Atrius India Core Medication Dispense Declined" target="MedicationDispense" retrievable="true" primaryCodePath="medication" baseType="FHIR.DomainResource">
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
@@ -2567,7 +2701,9 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="AtriusIn.MedicationDispense.Performer"/>
         </element>
         <element name="location" elementType="FHIR.Reference"/>
-        <element name="authorizingPrescription" elementType="FHIR.Reference"/>
+        <element name="authorizingPrescription">
+            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
+        </element>
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="quantity" elementType="System.Quantity" target="FHIRHelpers.ToQuantity(%value)"/>
         <element name="daysSupply" elementType="System.Quantity" target="FHIRHelpers.ToQuantity(%value)"/>
@@ -2591,7 +2727,7 @@
         </element>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationDispenseStatus" retrievable="false" baseType="System.String"/>
-    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationProhibited" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-medicationrequest-prohibited" label="Atrius India Core Medication Prohibited" target="MedicationRequest" retrievable="true" primaryCodePath="medication" baseType="FHIR.DomainResource">
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationNotRequested" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-medicationrequest-not-requested" label="Atrius India Core Medication Not Requested" target="MedicationRequest" retrievable="true" primaryCodePath="medication" baseType="FHIR.DomainResource">
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
@@ -2620,9 +2756,7 @@
         <element name="performer" elementType="FHIR.Reference"/>
         <element name="performerType" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="recorder" elementType="FHIR.Reference"/>
-        <element name="reasonCode" target="FHIRHelpers.ToConcept(%value)">
-            <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="System.Concept"/>
-        </element>
+        <element name="reasonCode" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
         <element name="reasonReference">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
@@ -2752,10 +2886,7 @@
         </element>
         <element name="reason" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
     </typeInfo>
-    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationRequestIntent" retrievable="false" baseType="System.String"/>
-    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationRequestPriority" retrievable="false" baseType="System.String"/>
-    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationRequestStatus" retrievable="false" baseType="System.String"/>
-    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationRequested" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-medicationrequest-requested" label="Atrius India Core Medication Requested" target="MedicationRequest" retrievable="true" primaryCodePath="medication" baseType="FHIR.DomainResource">
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationRequestBase" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-medicationrequest-base" label="Atrius India Core MedicationRequest (common)" target="MedicationRequest" retrievable="false" primaryCodePath="medication" baseType="FHIR.DomainResource">
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
         </element>
@@ -2825,6 +2956,9 @@
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Reference"/>
         </element>
     </typeInfo>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationRequestIntent" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationRequestPriority" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationRequestStatus" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="MedicationStatement" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-medicationstatement" label="Atrius India Core MedicationStatement" retrievable="true" primaryCodePath="medication" baseType="FHIR.DomainResource">
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
@@ -3963,6 +4097,7 @@
         <element name="other" elementType="FHIR.Reference"/>
         <element name="type" elementType="AtriusIn.LinkType" target="%value.value"/>
     </typeInfo>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="PlaceOfSupplyState" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-place-of-supply-state" label="Atrius Place of Supply State" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Practitioner" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-practitioner" label="Atrius India Core Practitioner" retrievable="true" baseType="FHIR.DomainResource">
         <element name="identifier">
             <elementTypeSpecifier xsi:type="ListTypeSpecifier" elementType="FHIR.Identifier"/>
@@ -4665,47 +4800,7 @@
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Task.Input" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
-        <element name="value" target="FHIRHelpers.ToValue(%value)">
-            <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="String"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="boolean"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Date"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="DateTime"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Decimal"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Integer"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Time"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Address"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Quantity"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Annotation"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Attachment"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Concept"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Code"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="ContactPoint"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="HumanName"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Identifier"/>
-                <choice xsi:type="IntervalTypeSpecifier">
-                    <pointTypeSpecifier xsi:type="NamedTypeSpecifier" namespace="System" name="DateTime"/>
-                </choice>
-                <choice xsi:type="IntervalTypeSpecifier">
-                    <pointTypeSpecifier xsi:type="NamedTypeSpecifier" namespace="System" name="Quantity"/>
-                </choice>
-                <choice xsi:type="NamedTypeSpecifier" namespace="System" name="Ratio"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Reference"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="SampledData"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Signature"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Timing"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="ContactDetail"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Contributor"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="DataRequirement"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Expression"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="ParameterDefinition"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="RelatedArtifact"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="TriggerDefinition"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="UsageContext"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Dosage"/>
-                <choice xsi:type="NamedTypeSpecifier" namespace="FHIR" name="Meta"/>
-            </elementTypeSpecifier>
-        </element>
+        <element name="value" elementType="FHIR.Reference"/>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Task.Output" retrievable="false" baseType="FHIR.BackboneElement">
         <element name="type" elementType="System.Concept" target="FHIRHelpers.ToConcept(%value)"/>
@@ -4820,8 +4915,16 @@
         </element>
     </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="TaskStatus" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="TreatingDepartment" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-treating-department" label="Atrius Treating Department" retrievable="false" baseType="FHIR.DomainResource">
+        <element name="url" elementType="System.String"/>
+    </typeInfo>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="TreatingUnit" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-treating-unit" label="Atrius Treating Unit" retrievable="false" baseType="FHIR.DomainResource">
+        <element name="url" elementType="System.String"/>
+    </typeInfo>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="TriggerType" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="UDIEntryType" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="UnitsOfTime" retrievable="false" baseType="System.String"/>
     <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="Use" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="VideoPatientJoinUrl" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-video-patient-join-url" label="Atrius Video Patient Join URL" retrievable="false" baseType="System.String"/>
+    <typeInfo xsi:type="ClassInfo" namespace="AtriusIn" name="VideoStaffJoinUrl" identifier="https://atrius.in/fhir/StructureDefinition/atrius-in-video-staff-join-url" label="Atrius Video Staff Join URL" retrievable="false" baseType="System.String"/>
 </modelInfo>
